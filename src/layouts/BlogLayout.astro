@@ -6,6 +6,7 @@ import Footer from "../components/layout/Footer.astro"
 import BlogHeader from "../components/layout/BlogHeader.astro"
 import ContentStyles from "../components/layout/ContentStyles.astro"
 import Navbar from "../components/layout/Navbar.astro"
+import SocialMetadata from "../components/layout/SocialMetadata.astro"
 import type { ChangelogProduct } from "../lib/decl"
 import ChangelogTag from "../components/blog/ChangelogTag.astro"
 
@@ -34,6 +35,7 @@ const {
     <head>
         <meta charset="UTF-8" />
         <meta name="description" content={description} />
+        <SocialMetadata title={title} description={description} type="article" />
         <meta
             name="keywords"
             content="Stoat, Revolt, chat, messaging, open-source, community, customisation"

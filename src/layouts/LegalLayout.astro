@@ -6,6 +6,7 @@ import Footer from "../components/layout/Footer.astro"
 import LegalHeader from "../components/layout/LegalHeader.astro"
 import ContentStyles from "../components/layout/ContentStyles.astro"
 import Navbar from "../components/layout/Navbar.astro"
+import SocialMetadata from "../components/layout/SocialMetadata.astro"
 
 interface Props {
     title: string
@@ -30,6 +31,7 @@ const {
     <head>
         <meta charset="UTF-8" />
         <meta name="description" content={description} />
+        <SocialMetadata title={title} description={description} />
         <meta
             name="keywords"
             content="Stoat, Revolt, chat, messaging, open-source, community, customisation"
