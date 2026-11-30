@@ -5,6 +5,9 @@ import Footer from "../../components/layout/Footer.astro";
 import Navbar from "../../components/layout/Navbar.astro";
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import Consts from "../../lib/consts";
+import { getDesktopRelease } from "../../lib/desktopRelease";
+
+const release = await getDesktopRelease();
 ---
 
 <MarketingLayout
@@ -27,7 +30,7 @@ import Consts from "../../lib/consts";
         stores={[
           {
             name: "Setup (.exe)",
-            url: Consts.WINDOWS_BUILD_URL,
+            url: release.urls.windowsSetup,
             primary: true,
           },
           {
@@ -46,12 +49,12 @@ import Consts from "../../lib/consts";
         stores={[
           {
             name: "Apple Silicon",
-            url: Consts.MACOS_ARM64_BUILD_URL,
+            url: release.urls.macArm64,
             primary: true,
           },
           {
             name: "Intel",
-            url: Consts.MACOS_X64_BUILD_URL,
+            url: release.urls.macX64,
             primary: false,
           },
         ]}
@@ -84,7 +87,7 @@ import Consts from "../../lib/consts";
       >
         <p slot="description" class="description">
           Download Stoat for Linux from GitHub releases.<br />
-          AppImages, DEB, RPM and a Flatpak are available.
+          AppImages and a Flatpak are available.
           <!-- We are currently in the process of publishing Stoat to Flathub. -->
           <!-- We recommend installing Stoat through Flathub. -->
         </p>

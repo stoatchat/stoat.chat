@@ -1,17 +1,19 @@
 ---
 import Consts from "../../lib/consts";
 import CtaButton from "./CtaButton.astro";
+import { getDesktopRelease } from "../../lib/desktopRelease";
 
 const uaString = Astro.request.headers.get("user-agent") || "";
+const release = await getDesktopRelease();
 
-export const PLATFORM_LINKS = {
+const PLATFORM_LINKS = {
   windows: {
     store: "For Windows",
-    href: Consts.WINDOWS_BUILD_URL,
+    href: release.urls.windowsSetup,
   },
   macOS: {
     store: "Compatible with Apple Silicon",
-    href: Consts.MACOS_ARM64_BUILD_URL,
+    href: release.urls.macArm64,
   },
   linux: {
     store: "",
