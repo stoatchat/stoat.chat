@@ -2,24 +2,25 @@
 import StyleConstants, {
     COLOR_PRIMARY,
 } from "../components/layout/StyleConstants.astro"
+import SocialMetadata from "../components/layout/SocialMetadata.astro"
 
 interface Props {
     title: string
     backgroundColor?: string
     foregroundColor?: string
+    socialPreview?: boolean
 }
 
-const { title, backgroundColor } = Astro.props
+const { title, backgroundColor, socialPreview = true } = Astro.props
+const description = "Stoat is the chat app for friends and communities that finally works the way you always wished it would."
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta
-            name="description"
-            content="Stoat is the chat app for friends and communities that finally works the way you always wished it would."
-        />
+        <meta name="description" content={description} />
+        {socialPreview && <SocialMetadata title={title} description={description} />}
         <meta
             name="keywords"
             content="Stoat, Revolt, chat, messaging, open-source, community, customisation"
