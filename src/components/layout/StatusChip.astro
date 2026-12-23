@@ -10,7 +10,7 @@ const { page } = Astro.props
 
 const impact = impactIntoString(page?.current_incident_impact ?? "none")
 ---
-<a href="https://status.stoat.chat">
+<a href="https://stoatstatus.com">
     <div class:list={["status-chip", page.current_incident_impact.replaceAll("_", "-")]}>
         <div class="status-dot"></div>
         {impact}
